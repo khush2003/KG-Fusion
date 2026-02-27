@@ -1,0 +1,32 @@
+name: dbp15k_zh_en
+
+graphs:
+  - format: dbp15k
+    path: "data/raw/dbp15k/zh_en"
+    name: "zh_en"
+    split: "0_3"
+
+llm:
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  model: "gemini-2.5-flash"
+  api_key_env: "GOOGLE_API_KEY_1"
+  api_key_envs:
+    - "GOOGLE_API_KEY_2"
+    - "GOOGLE_API_KEY_3"
+  temperature: 0.0
+  max_tokens: 42000
+  concurrent_requests: 5
+  timeout: 180.0
+  num_ctx: 0
+
+partition:
+  strategy: "entity_centric"
+  batch_size: 3000
+  pair_selection: "exhaustive"
+  sample_ratio: 1.0
+
+evaluation:
+  hits_k: [1, 5, 10]
+  use_full_ground_truth: true
+
+results_dir: "data/results/zh_en"

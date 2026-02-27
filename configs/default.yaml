@@ -1,0 +1,33 @@
+name: default
+
+llm:
+  base_url: "http://localhost:11434/v1"
+  model: "qwen3:30b"
+  api_key_env: "OPENROUTER_API_KEY"
+  temperature: 0.0
+  max_tokens: 4096
+  concurrent_requests: 4
+  timeout: 120.0
+
+partition:
+  strategy: "entity_centric"
+  batch_size: 50
+  pair_selection: "exhaustive"
+  sample_ratio: 0.5
+
+text:
+  converter: "simple"
+  include_ids: false
+
+prompt:
+  template_path: "configs/prompts/alignment_v1.yaml"
+
+evaluation:
+  hits_k: [1, 5, 10]
+  use_train_as_ground_truth: false
+
+fusion:
+  strategy: "simple_merge"
+
+cache_dir: "data/cache"
+results_dir: "data/results"

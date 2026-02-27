@@ -1,0 +1,19 @@
+name: dbp15k_ja_en
+
+graphs:
+  - format: dbp15k
+    path: "data/raw/dbp15k/ja_en"
+    name: "ja_en"
+    split: "0_3"
+
+llm:
+  model: "qwen3:30b"
+  temperature: 0.0
+  max_tokens: 4096
+
+partition:
+  strategy: "entity_centric"
+  batch_size: 40
+  pair_selection: "exhaustive"
+
+results_dir: "data/results/ja_en"

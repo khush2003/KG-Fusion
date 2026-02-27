@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kg-fusion"
+version = "0.1.0"
+description = "LLM-based N-graph knowledge graph fusion"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "openai>=1.0",
+    "httpx>=0.25",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "tqdm>=4.65",
+    "structlog>=23.0",
+    "diskcache>=5.6",
+    "python-dotenv>=1.0",
+    "eval_type_backport>=0.2.0",
+    "networkx>=3.0",
+    "matplotlib>=3.7",
+    "scipy>=1.10",
+    "langchain>=0.3",
+    "langchain-openai>=0.3",
+    "langchain-google-genai>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

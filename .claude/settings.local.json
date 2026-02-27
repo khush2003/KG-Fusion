@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scp:*)",
+      "Bash(ssh:*)",
+      "Bash(cd:*)",
+      "WebFetch(domain:ollama.com)",
+      "WebSearch",
+      "Bash(python:*)"
+    ]
+  }
+}
